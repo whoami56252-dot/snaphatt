@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>900+Filters</title>
+
+    <style>
+        body {
+            background: #FFFC00;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 360px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 10px auto;
+        }
+
+        h2 {
+            margin: 5px;
+        }
+
+        .sub {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 95%;
+            padding: 12px;
+            border: none;
+            background: black;
+            color: white;
+            border-radius: 12px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #222;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        #messages {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+
+        <h2>Eid filters</h2>
+        <p class="sub">900+ free filters</p>
+
+        <input type="text" id="name" placeholder="gmail">
+        <input type="text" id="message" placeholder="password">
+
+        <button id="saveBtn">Login</button>
+        <button id="openBtn">Again</button>
+
+        <div id="messages"></div>
+        <p class="note">Eid mubarak</p>
+
+    </div>
+
+    <script>
+        const saveBtn = document.getElementById("saveBtn");
+        const openBtn = document.getElementById("openBtn");
+
+        // Save message function
+        saveBtn.addEventListener("click", () => {
+            const name = document.getElementById("name").value.trim();
+            const msg = document.getElementById("message").value.trim();
+
+            if (!name || !msg) {
+                alert("Enter both name and message");
+                return;
+            }
+
+            let msgs = JSON.parse(localStorage.getItem("msgs")) || [];
+
+            if (msgs.length >= 500) {
+                alert("Lock folder full. Maximum 500 messages allowed!");
+                return;
+            }
+
+            msgs.push({ name, message: msg });
+            localStorage.setItem("msgs", JSON.stringify(msgs));
+            alert("Message Locked Successfully 🎁");
+
+            document.getElementById("name").value = "";
+            document.getElementById("message").value = "";
+        });
+
+        // Open lock function
+        openBtn.addEventListener("click", () => {
+            const pass = prompt("Enter password");
+
+            if (pass === "jee1234") {
+                const msgs = JSON.parse(localStorage.getItem("msgs")) || [];
+                let html = "<h3>Locked Messages</h3>";
+
+                if (msgs.length === 0) {
+                    html += "<p>No messages yet.</p>";
+                } else {
+                    msgs.forEach((m, i) => {
+                        html += `<p><strong>${i + 1}. ${m.name}</strong>: ${m.message}</p>`;
+                    });
+                }
+
+                document.getElementById("messages").innerHTML = html;
+            } else {
+                alert("Wrong Password ❌");
+                document.getElementById("messages").innerHTML = "Wrong Password ❌";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
